@@ -1,0 +1,565 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+@font-face {
+    font-family: Curse-regular;
+    src: url(./fonts/ua-BRAND-regular.otf);
+}
+@font-face {
+    font-family: Curse-bold;
+    src: url(./fonts/ua-BRAND-bold.otf);
+}
+@font-face {
+    font-family: Curse-black;
+    src: url(./fonts/ua-BRAND-black.otf);
+}
+
+body{
+    background-color: #1B1B1B;
+margin: 0;}
+
+.header{
+    z-index: 1000;
+    width: 100%;
+    position: fixed;
+    display: flex;
+    flex-direction: column;
+    top: 0  ;
+}
+.head{
+    background-color: #121212;
+    width: 100%;
+    height: 100px;
+    display: grid;
+    grid-template-columns: 81.1% 19.9%;
+    grid-template-rows: repeat(1,100px);
+    grid-template-areas: "a1 a2";
+    box-sizing: border-box;
+    padding-left: 210px;
+    padding-right: 210px;
+}
+.logoH{
+    grid-area: a1;
+    display: flex;
+    justify-content: left;
+    align-items: center;
+}
+.logo{
+    width: 292px;
+    height: 98px;
+}
+.buttonH{
+    grid-area: a2;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 40px;
+}
+.iconH{
+    width: 70px;
+}
+
+.categoryH{
+    display: flex;
+    justify-content: space-between;
+    gap:10px;
+    align-items: center;
+    box-sizing: border-box;
+    padding-left: 98px;
+    padding-right: 98px;
+    background-color: #121212;
+    height: 60px;
+    width: 100%;
+    max-width: 81.25%;
+    border-bottom-left-radius: 50px;
+    border-bottom-right-radius: 50px;
+    margin: 0 auto;
+}
+
+.catH{
+    font-size: 32px;
+    font-family: Curse-regular;
+    color: white;
+    text-decoration: none;
+}
+
+.main{
+    max-width: 1500px;
+    margin: 0 auto;
+}
+
+h1{
+    font-family: Curse-bold;
+    font-size: 40px;
+    color: white;
+    margin-bottom: 40px;
+    margin-top: 50px;
+}
+
+
+
+/* контейнер */
+.slider {
+  overflow: hidden;
+  padding: 80px 0;
+  max-width: 1920px;
+  margin-top: 110px;
+}
+
+.slider-track {
+  display: flex;
+  align-items: center;
+  gap: 50px;
+  transition: transform 0.8s cubic-bezier(0.22,1,0.36,1);
+  will-change: transform;
+}
+
+.slide {
+  flex: 0 0 clamp(900px, 70vw, 1500px);
+  aspect-ratio: 1500 / 600;
+  box-shadow: 0 0 20px 5px rgba(255, 255, 255, 0.25);
+  border-radius: 50px;
+  overflow: hidden;
+
+  transform: scale(0.83);
+  opacity: 0.5;
+
+  transition: transform 0.5s, opacity 0.5s;
+  will-change: transform; /* 👈 фикс микролагов */
+}
+
+.slide.active {
+  transform: scale(1);
+  opacity: 1;
+}
+
+.slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* мобилка */
+@media (max-width: 768px) {
+  .slider-track {
+    gap: 20px;
+  }
+
+  .slide {
+    flex: 0 0 85vw;
+  }
+}
+
+
+
+.carts{
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    row-gap: 40px;
+}
+/* карточка */
+.card {
+  width: 345px;
+  height: 500px;
+  background: #262626;
+  border-radius: 50px;
+  padding: 25px;
+  box-sizing: border-box;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+/* фон под картинку */
+.card-image {
+  width: 295px;
+  height: 280px;
+  background: #AEAEAE;
+  border-radius: 25px;
+  position: relative;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* сама картинка */
+.imageC {
+  width: 275px;
+  height: 265px;
+  object-fit: contain;
+}
+
+/* сердечко */
+.fav-btn {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+
+  width: 40px;
+  height: 35px;
+    background: none;
+  border: none;
+  cursor: pointer;
+}
+
+.fav-btn img{
+    width: 40px;
+    height: 35px;
+    pointer-events: none;
+}
+
+/* контент */
+.card-content {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* название */
+.card-title {
+  font-size: 32px;
+  color: #aeaeae;
+  margin: 0;
+  font-family: Curse-bold;
+}
+
+.ruble{
+    font-size: 40px;
+  color: white;
+  font-family: Arial, Helvetica, sans-serif;
+  font-weight: 700;
+}
+
+/* цена */
+.card-price {
+  font-size: 40px;
+  color: white;
+  margin: 0;
+  font-family: Curse-bold;
+
+}
+
+/* кнопка */
+.cart-btn {
+  width: 295px;
+  height: 50px;
+
+  background: rgb(255, 255, 255);
+  color: rgb(0, 0, 0);
+  border: none;
+  border-radius: 100px;
+  font-family: Curse-bold;
+
+  cursor: pointer;
+  font-size: 32px;
+}
+
+.collect{
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    row-gap: 40px;
+}
+
+.coll{
+    width: 730px;
+    height: 168px;
+}
+
+.gKTO{
+    width: 100%;
+    display: grid;
+    grid-template-columns: 815px 627px;
+    gap: 60px;
+    grid-template-rows: 410px;
+    grid-template-areas: "b1 b2";
+}
+
+.txtKTO{
+    grid-area: b1;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.text{
+    font-size: 32px;
+    font-family: Curse-regular;
+    color: white;
+    text-indent: 50px;
+    line-height: 40px;
+}
+
+.picKTO{
+    grid-area: b2;
+
+}
+.pKTO{
+    width: 627px;
+    box-shadow: 0 0 20px 5px rgba(255, 255, 255, 0.25);
+    border-radius: 50px;
+}
+
+.gBON{
+    width: 100%;
+    display: grid;
+    grid-template-columns: 692px 750px;
+    gap: 60px;
+    grid-template-rows: 410px;
+    grid-template-areas: "C1 C2";
+}
+
+.txtBON{
+    grid-area: C1;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+
+.picBON{
+    grid-area: C2;
+
+}
+.pBON{
+    width: 750px;
+    margin-top: 80px;
+}
+
+.createACC{
+    text-decoration: none;
+    background-color: white;
+    color: black;
+    font-size: 32px;
+    font-family: Curse-bold;
+    border-radius: 50px;
+    padding: 15px 55px 15px 55px;
+    margin-top: 310px;
+    margin-left: 300px;
+    display: inline-block;
+}
+
+.foot{
+    width: 100%;
+    background-color: #121212;
+    height: 390px;
+    display: flex;
+    justify-content: space-between;
+    padding-top: 50px;
+    box-sizing: border-box;
+    padding-left: 210px;
+    padding-right: 210px;
+}
+
+.one{
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.two{
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+.three{
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+.four{
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.txtF{
+    font-family: Curse-bold;
+    color: white;
+    font-size: 32px;
+}
+.bF{
+    font-family: Curse-bold;
+    color: white;
+    font-size: 32px;
+}
+.hF{
+    font-family: Curse-bold;
+    color: white;
+    font-size: 40px;
+}
+.soc{
+    width: 90px;
+}
+
+
+
+/* 📱 МОБИЛКА */
+@media (max-width: 768px) {
+
+  /* HEADER */
+  .head {
+    padding: 0 20px;
+    grid-template-columns: 1fr auto;
+    height: 70px;
+  }
+
+  .logo {
+    width: 140px;
+    height: auto;
+  }
+
+  .iconH {
+    width: 35px;
+  }
+
+  .buttonH {
+    gap: 15px;
+  }
+
+  .categoryH {
+    display: none; /* скрываем меню */
+  }
+
+  /* SLIDER */
+  .slider {
+    margin-top: 80px;
+    padding: 40px 0;
+  }
+
+  /* MAIN */
+  .main {
+    padding: 0 15px;
+  }
+
+  h1 {
+    font-size: 28px;
+    margin: 30px 0;
+  }
+
+  /* КАРТОЧКИ */
+  .carts {
+    justify-content: center;
+  }
+
+  .card {
+    width: 90%;
+    max-width: 345px;
+    height: auto;
+  }
+
+  .card-image {
+    width: 100%;
+  }
+
+  .cart-btn {
+    width: 100%;
+    font-size: 20px;
+  }
+
+  .card-title {
+    font-size: 22px;
+  }
+
+  .card-price {
+    font-size: 26px;
+  }
+
+  /* КОЛЛЕКЦИИ */
+  .collect {
+    justify-content: center;
+  }
+
+  .coll {
+    width: 100%;
+    height: auto;
+  }
+
+  /* КТО МЫ */
+  .gKTO {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .pKTO {
+    width: 100%;
+  }
+
+  /* БОНУС */
+  .gBON {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .pBON {
+    width: 100%;
+    margin-top: 0;
+  }
+
+  /* ТЕКСТ */
+  .text {
+    font-size: 18px;
+    line-height: 26px;
+    text-indent: 20px;
+  }
+
+  /* КНОПКА */
+  .createACC {
+    display: block;
+    margin: 30px auto;
+    font-size: 20px;
+    padding: 12px 30px;
+  }
+
+  /* FOOTER */
+  .foot {
+    flex-direction: column;
+    gap: 30px;
+    height: auto;
+    padding: 30px 20px;
+  }
+
+  .txtF, .bF {
+    font-size: 18px;
+  }
+
+  .hF {
+    font-size: 22px;
+  }
+
+  .soc {
+    width: 40px;
+  }
+}
+
+/* 📱 текст + картинка в колонку */
+
+@media (max-width: 768px) {
+
+  .gKTO {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .gBON {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .pKTO,
+  .pBON {
+    width: 100%;
+  }
+
+  .four{
+    display: flex;
+    flex-direction: row;
+  }
+}
